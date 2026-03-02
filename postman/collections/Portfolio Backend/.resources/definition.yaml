@@ -1,0 +1,17 @@
+$kind: collection
+name: Portfolio Backend
+description: |-
+  API collection for Portfolio Backend service.
+  
+  ## Requests
+  - **List Projects**: Fetches paginated list of projects (Happy Path)
+  - **Get Project By Slug (Happy Path)**: Fetches a single project using slug from List Projects
+  - **Get Project By Slug - Unknown Slug (Negative)**: Tests 404 for non-existent slug
+  - **Get Project By Slug - Invalid Slug (Negative)**: Tests error handling for malformed slug
+  
+  ## Workflow
+  Run List Projects first to populate the `projectSlug` collection variable, then run Get Project By Slug.
+variables:
+  - key: projectSlug
+    value: 'hello-world'
+    description: 'Slug of a project to fetch. Auto-populated by List Projects test script.'

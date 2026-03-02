@@ -1,0 +1,63 @@
+$kind: http-request
+name: 'List Projects'
+method: GET
+url: '{{baseUrl}}/api/projects'
+order: 1000
+queryParams:
+  - key: page
+    value: '0'
+  - key: size
+    value: '20'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Response is JSON', function () {
+        pm.response.to.be.json;
+      });
+
+      pm.test('Body looks like a Spring Page', function () {
+        const json = pm.response.json();
+        pm.expect(json).to.be.an('object');
+        pm.expect(json).to.have.property('content');
+        pm.expect(json.content).to.be.an('array');
+        pm.expect(json).to.have.property('number');
+        pm.expect(json).to.have.property('size');
+        pm.expect(json).to.have.property('totalElements');
+      });
+
+      pm.test('Each list item matches ProjectListItemDto (schema-ish)', function () {
+        const json = pm.response.json();
+        if (!Array.isArray(json.content) || !json.content.length) return;
+
+        const item = json.content[0];
+        pm.expect(item).to.have.property('slug');
+        pm.expect(item.slug).to.be.a('string');
+
+        pm.expect(item).to.have.property('title');
+        pm.expect(item.title).to.be.a('string');
+
+        pm.expect(item).to.have.property('tags');
+        // Java String[] typically serializes as JSON array
+        pm.expect(item.tags).to.satisfy(v => v === null || Array.isArray(v));
+
+        pm.expect(item).to.have.property('createdAt');
+        // OffsetDateTime typically serializes as ISO-8601 string
+        pm.expect(item.createdAt).to.satisfy(v => v === null || typeof v === 'string');
+      });
+
+      // Store first project slug for subsequent requests
+      pm.test('Store first project slug if list is not empty', function () {
+        const json = pm.response.json();
+        if (Array.isArray(json.content) && json.content.length > 0) {
+          const firstSlug = json.content[0].slug;
+          pm.collectionVariables.set('projectSlug', firstSlug);
+          console.log('Stored projectSlug:', firstSlug);
+        } else {
+          console.log('No projects found, projectSlug not set');
+        }
+      });

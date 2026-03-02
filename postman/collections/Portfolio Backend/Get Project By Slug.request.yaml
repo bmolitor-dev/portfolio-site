@@ -1,0 +1,40 @@
+$kind: http-request
+name: 'Get Project By Slug (Happy Path)'
+method: GET
+url: '{{baseUrl}}/api/projects/:slug'
+order: 2000
+pathVariables:
+  - key: slug
+    value: '{{projectSlug}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Response is JSON object', function () {
+        pm.response.to.be.json;
+        const json = pm.response.json();
+        pm.expect(json).to.be.an('object');
+      });
+
+      pm.test('Matches ProjectDetailDto (schema-ish)', function () {
+        const json = pm.response.json();
+
+        pm.expect(json).to.have.property('slug');
+        pm.expect(json.slug).to.be.a('string');
+
+        pm.expect(json).to.have.property('title');
+        pm.expect(json.title).to.be.a('string');
+
+        pm.expect(json).to.have.property('description');
+        pm.expect(json.description).to.satisfy(v => v === null || typeof v === 'string');
+
+        pm.expect(json).to.have.property('tags');
+        pm.expect(json.tags).to.satisfy(v => v === null || Array.isArray(v));
+
+        pm.expect(json).to.have.property('createdAt');
+        pm.expect(json.createdAt).to.satisfy(v => v === null || typeof v === 'string');
+      });

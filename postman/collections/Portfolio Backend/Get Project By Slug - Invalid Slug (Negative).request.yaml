@@ -1,0 +1,29 @@
+$kind: http-request
+name: 'Get Project By Slug - Invalid Slug (Negative)'
+method: GET
+url: '{{baseUrl}}/api/projects/:slug'
+order: 4000
+pathVariables:
+  - key: slug
+    value: '!!!invalid@slug###'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 400 or 404 for invalid slug format', function () {
+        // API may return 400 (bad request) for invalid format
+        // or 404 (not found) if it treats invalid slugs as non-existent
+        pm.expect([400, 404]).to.include(pm.response.code);
+      });
+
+      pm.test('Error response is JSON (if provided)', function () {
+        const ct = pm.response.headers.get('Content-Type') || '';
+        if (ct.includes('application/json') && pm.response.text()) {
+          pm.response.to.be.json;
+        }
+      });
+
+      pm.test('Response indicates error condition', function () {
+        // Verify we did not get a successful response
+        pm.expect(pm.response.code).to.be.at.least(400);
+      });

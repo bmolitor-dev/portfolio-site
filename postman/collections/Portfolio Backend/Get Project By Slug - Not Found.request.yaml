@@ -1,0 +1,22 @@
+$kind: http-request
+name: 'Get Project By Slug - Unknown Slug (Negative)'
+method: GET
+url: '{{baseUrl}}/api/projects/:slug'
+order: 3000
+pathVariables:
+  - key: slug
+    value: 'does-not-exist-xyz-99999'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 404 for unknown slug', function () {
+        pm.response.to.have.status(404);
+      });
+
+      pm.test('Error response is JSON (if provided)', function () {
+        const ct = pm.response.headers.get('Content-Type') || '';
+        if (ct.includes('application/json') && pm.response.text()) {
+          pm.response.to.be.json;
+        }
+      });
