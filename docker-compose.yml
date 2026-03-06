@@ -11,5 +11,18 @@ services:
     volumes:
       - portfolio_pgdata:/var/lib/postgresql/data
     restart: unless-stopped
+
+  backend:
+    build: .
+    container_name: portfolio_backend
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/portfolio
+      SPRING_DATASOURCE_USERNAME: portfolio
+      SPRING_DATASOURCE_PASSWORD: portfolio
+    ports:
+      - "8080:8080"
+
 volumes:
   portfolio_pgdata:

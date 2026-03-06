@@ -2,7 +2,7 @@ package com.brandon.molitor.portfolio.project;
 
 import com.brandon.molitor.portfolio.project.dto.ProjectDetailDto;
 import com.brandon.molitor.portfolio.project.dto.ProjectListItemDto;
-import org.springframework.data.domain.Page;
+import com.brandon.molitor.portfolio.api.PageResponse;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,11 +16,11 @@ public class ProjectController {
     }
 
     @GetMapping
-    public Page<ProjectListItemDto> list(
+    public PageResponse<ProjectListItemDto> list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
-        return service.list(page, size);
+        return PageResponse.from(service.list(page, size));
     }
 
     @GetMapping("/{slug}")

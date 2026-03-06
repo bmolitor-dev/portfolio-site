@@ -24,14 +24,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="max-w-3xl mx-auto px-6 py-8">
-        <nav className="flex gap-6 mb-8 text-lg">
+    <html lang="en" className="dark">
+      <body className="max-w-3xl mx-auto px-6 py-8 min-h-screen bg-neutral-800 text-neutral-100">
+        {/* <nav className="flex gap-6 mb-8 text-lg">
           <Link href="/">Home</Link>
           <Link href="/projects">Projects</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/contact">Contact</Link>
-        </nav>
+        </nav> */}
         {children}
       </body>
     </html>
