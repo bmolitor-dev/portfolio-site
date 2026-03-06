@@ -19,7 +19,7 @@ export default async function ProjectPage({params}: ProjectPageProps) {
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-6">
+    <section className="mx-auto max-w-4xl px-6 py-12 space-y-10">
       <h1 className="text-3xl font-bold">{project.title}</h1>
 
       {project.tags?.length ? (
