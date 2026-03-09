@@ -19,16 +19,16 @@ export default async function HomePage() {
           </a>
           <span className="mx-2 text-neutral-600">|</span>
           <a className="underline hover:text-neutral-100" href="mailto:brandonmedu@gmail.com">
-            brandonmedu@gmail.com
+            brandon@bmolitor.dev
           </a>
           <span className="mx-2 text-neutral-600">|</span>
           <a
             className="underline hover:text-neutral-100"
-            href="https://github.com/GutsTheHawk"
+            href="https://github.com/bmolitor-dev"
             target="_blank"
             rel="noreferrer"
           >
-            github.com/GutsTheHawk
+            github.com/bmolitor-dev
           </a>
         </p>
 
