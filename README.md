@@ -1,42 +1,208 @@
-# Portfolio Blog Starter
+# Developer Portfolio Platform
 
-This is a porfolio site template complete with a blog. Includes:
+A production-style full-stack developer portfolio platform built with Spring Boot, PostgreSQL, and Next.js.
 
-- MDX and Markdown support
-- Optimized for SEO (sitemap, robots, JSON-LD schema)
-- RSS Feed
-- Dynamic OG images
-- Syntax highlighting
-- Tailwind v4
-- Vercel Speed Insights / Web Analytics
-- Geist font
+The project uses a REST API-driven architecture where project data is stored in a PostgreSQL database and delivered through a Spring Boot backend to a modern Next.js frontend.
 
-## Demo
+Rather than serving static portfolio pages, the system functions more like a lightweight content management platform for software projects.
 
-https://portfolio-blog-starter.vercel.app
+---
 
-## How to Use
+## Architecture Overview
 
-You can choose from one of the following two methods to use this repository:
+The application is split into two primary services:
 
-### One-Click Deploy
+### Backend
+- Java
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Hibernate
+- Flyway
 
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=vercel-examples):
+### Frontend
+- Next.js
+- React
+- TypeScript
+- TailwindCSS
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/solutions/blog&project-name=blog&repository-name=blog)
+The frontend consumes project data from the backend API and dynamically renders project pages using Markdown content stored in the database.
 
-### Clone and Deploy
+---
 
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [pnpm](https://pnpm.io/installation) to bootstrap the example:
+## Features
 
-```bash
-pnpm create next-app --example https://github.com/vercel/examples/tree/main/solutions/blog blog
+### Backend Features
+
+- RESTful API built with Spring Boot
+- Layered backend architecture
+- PostgreSQL persistence layer
+- DTO-based API responses
+- Pagination support
+- Flyway database migrations
+- Markdown-based project content
+- Consistent API response wrapping
+
+### Frontend Features
+
+- Next.js App Router
+- Dynamic project routes
+- Server Component data fetching
+- TypeScript type safety
+- Markdown rendering with React Markdown
+- Responsive UI with TailwindCSS
+
+---
+
+## Example API Endpoints
+
+```http
+GET /api/projects
+GET /api/projects/{slug}
 ```
 
-Then, run Next.js in development mode:
+Example response:
 
-```bash
-pnpm dev
+```json
+{
+  "items": [
+    {
+      "slug": "gtcraft",
+      "title": "GTCraft – Minecraft-Style Sandbox Game",
+      "tags": ["C++", "OpenGL", "Game Development"],
+      "createdAt": "2026-03-02T01:45:04Z"
+    }
+  ],
+  "pageNum": 0,
+  "size": 20,
+  "totalItems": 1,
+  "totalPages": 1,
+  "hasNext": false
+}
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/templates) ([Documentation](https://nextjs.org/docs/app/building-your-application/deploying)).
+---
+
+## Frontend Routing
+
+Example project route:
+
+```text
+/projects/gtcraft
+```
+
+Project pages are rendered dynamically by retrieving project data from the backend API and rendering Markdown content through the frontend.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── .github/
+├── .idea/
+├── .postman/
+├── backend/
+│   ├── .mvn/wrapper/
+│   ├── src/
+│   │   ├── main/
+│   │   └── test/java/com/brandon/molitor/
+│   ├── .dockerignore
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── Dockerfile
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── pom.xml
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── data/
+│   ├── public/
+│   ├── src/lib/
+│   ├── README.md
+│   ├── eslint.config.mjs
+│   ├── next-env.d.ts
+│   ├── next.config.ts
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   └── tsconfig.json
+├── postman/
+├── .gitignore
+├── OLD_gitignore
+├── README.md
+└── docker-compose.yml
+```
+
+---
+
+## Technology Stack
+
+### Backend
+- Java
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Hibernate
+- Flyway
+- Maven
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- TailwindCSS
+- React Markdown
+
+---
+
+## Running the Project
+
+### Backend
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## Design Goals
+
+This project was designed to explore:
+
+- REST API architecture
+- Backend service layering
+- Database-driven applications
+- API/frontend integration
+- Dynamic content rendering
+- Full-stack application structure
+- Production-style application organization
+
+---
+
+## Future Improvements
+
+- Authentication and authorization
+- Admin dashboard for project management
+- Image upload support
+- Project search and filtering
+- Dockerized deployment
+- CI/CD integration
+- Cloud deployment infrastructure
+
+---
+
+## Status
+
+Actively maintained and evolving.
