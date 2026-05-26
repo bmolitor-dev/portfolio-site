@@ -205,4 +205,4 @@ This project was designed to explore:
 
 ## Status
 
-Actively maintained and evolving.
+Actively maintained, with future features to be added as needed.
