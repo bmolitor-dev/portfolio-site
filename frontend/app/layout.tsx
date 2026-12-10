@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="max-w-3xl mx-auto px-6 py-8 min-h-screen bg-neutral-800 text-neutral-100">
+      <body className={`${geistSans.variable} ${geistMono.variable} max-w-3xl mx-auto px-6 py-8 min-h-screen bg-neutral-800 text-neutral-100`}>
         {/* <nav className="flex gap-6 mb-8 text-lg">
           <Link href="/">Home</Link>
           <Link href="/projects">Projects</Link>

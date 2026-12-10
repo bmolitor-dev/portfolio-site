@@ -1,5 +1,10 @@
 # Developer Portfolio Platform
 
+> The live portfolio now uses a static Next.js export on Vercel Hobby. Project
+> content lives in `frontend/data/projects.json`; AWS and a database are no longer
+> required to build or serve the site. See [frontend setup and content editing](frontend/README.md).
+> The sections below document the original full-stack implementation retained in this repository.
+
 A production-style full-stack developer portfolio platform built with Spring Boot, PostgreSQL, and Next.js.
 
 The project uses a REST API-driven architecture where project data is stored in a PostgreSQL database and delivered through a Spring Boot backend to a modern Next.js frontend.

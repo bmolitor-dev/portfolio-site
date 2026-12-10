@@ -1,10 +1,8 @@
 
-import { getProjectsPage } from "@/src/lib/portfolioApi";
+import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
-import Link from "next/link";
 
-export default async function HomePage() {
-  const page = await getProjectsPage(0, 20);
+export default function HomePage() {
   
   return (
     <section className="mx-auto max-w-4xl px-6 py-12 space-y-10">
@@ -18,7 +16,7 @@ export default async function HomePage() {
             630-360-7709
           </a>
           <span className="mx-2 text-neutral-600">|</span>
-          <a className="underline hover:text-neutral-100" href="mailto:brandonmedu@gmail.com">
+          <a className="underline hover:text-neutral-100" href="mailto:brandon@bmolitor.dev">
             brandon@bmolitor.dev
           </a>
           <span className="mx-2 text-neutral-600">|</span>
@@ -60,19 +58,19 @@ export default async function HomePage() {
         <h2 className="text-lg font-semibold">Projects</h2>
 
         <ul className="space-y-4">
-          {page.items.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.slug}
                 title={project.title}
-                tags={project.tags}
+                tags={project.tags ?? undefined}
                 slug={project.slug}
             />
           ))}
         </ul>
 
-        {page.items.length === 0 ? (
+        {projects.length === 0 ? (
           <p className="text-sm text-neutral-400">
-            No projects yet — add one in the database and it’ll show up here.
+            No projects published yet.
           </p>
         ) : null}
       </div>
